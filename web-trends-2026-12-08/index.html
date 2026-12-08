@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Web trends, December 8, 2026</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#f3f1ec, #121211);
+    --raise: light-dark(#fbfaf7, #1a1a18);
+    --ink: light-dark(#141412, #eeece6);
+    --soft: light-dark(#5c5a54, #a3a097);
+    --rule: light-dark(#d5d1c7, #33322e);
+    --accent: light-dark(#d1330f, #ff7a52);
+    --accent-ink: light-dark(#ffffff, #121211);
+    --good: light-dark(#17663a, #6fd49a);
+    --warn: light-dark(#8a5a00, #e8b44c);
+    --sans: "Helvetica Neue", Helvetica, "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --gutter: clamp(1rem, 3.2vw, 3rem);
+    --step: clamp(3rem, 7vw, 6.5rem);
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  button { font: inherit; color: inherit; }
+  .label { font: 500 0.72rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; z-index: 20; }
+  .skip:focus { left: 0; }
+
+  /* Bar */
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.25rem; padding: 0.7rem var(--gutter); background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  .bar .mark { font: 700 0.8rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  @media (max-width: 520px) { .bar { gap: 0.75rem; } .bar nav { gap: 0.75rem; } .bar nav sup { display: none; } }
+  .bar nav { display: flex; gap: 1.1rem; margin-left: auto; }
+  .bar nav a { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: var(--soft); }
+  .bar nav a:hover { color: var(--accent); }
+  .bar nav sup { font-size: 0.85em; margin-left: 0.2em; }
+  .theme { border: 1px solid var(--rule); background: none; border-radius: 99px; padding: 0.35rem 0.75rem; font: 500 0.72rem/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+  .theme:hover { border-color: var(--ink); }
+  .progress { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 11; }
+  @supports (animation-timeline: scroll()) {
+    .progress { animation: grow linear both; animation-timeline: scroll(root); }
+    @keyframes grow { to { transform: scaleX(1); } }
+  }
+
+  /* Opening */
+  .open { padding: var(--step) var(--gutter) calc(var(--step) * 0.6); display: grid; gap: 2rem; grid-template-columns: repeat(12, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+  .open .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .open h1 { grid-column: 1 / -1; margin: 0; font-weight: 700; font-size: clamp(2.6rem, 9.2vw, 9.5rem); line-height: 0.9; letter-spacing: -0.045em; text-wrap: balance; }
+  .open .lede { grid-column: 1 / span 7; margin: 0; font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.35; letter-spacing: -0.01em; text-wrap: pretty; }
+  .open .counts { grid-column: 9 / -1; align-self: end; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; }
+  .open .counts div { border-top: 1px solid var(--ink); padding-top: 0.5rem; }
+  .open .counts dt { order: 2; }
+  .open .counts dd { margin: 0; font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: 1; letter-spacing: -0.04em; }
+  @media (max-width: 860px) { .open .lede, .open .counts { grid-column: 1 / -1; } }
+
+  section { padding: calc(var(--step) * 0.7) var(--gutter); border-bottom: 1px solid var(--rule); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
+  .head h2 { margin: 0; font-weight: 700; font-size: clamp(1.8rem, 4.2vw, 3.6rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .head p { margin: 0; max-width: 46ch; color: var(--soft); font-size: 0.95rem; }
+
+  /* Trends */
+  .trends { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .trends > li { counter-increment: t; display: grid; grid-template-columns: 4.5rem minmax(0, 5fr) minmax(0, 7fr); gap: 0.5rem 2rem; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+  .trends > li::before { content: counter(t, decimal-leading-zero); font: 500 0.8rem/1.6 var(--mono); color: var(--accent); }
+  .trends h3 { margin: 0; font-size: clamp(1.3rem, 2.3vw, 2rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+  .trends .body p { margin: 0 0 0.7rem; text-wrap: pretty; }
+  .trends .try { color: var(--soft); }
+  .trends .try b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 860px) { .trends > li { grid-template-columns: 2.5rem minmax(0, 1fr); } .trends .body { grid-column: 2; } }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; min-width: 0; }
+  .chips li { max-width: 100%; min-width: 0; }
+  .chip { display: inline-block; font: 500 0.72rem/1.2 var(--mono); padding: 0.32rem 0.55rem; border: 1px solid var(--rule); border-radius: 99px; text-decoration: none; white-space: nowrap; background: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+  a.chip:hover, button.chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.hi { border-color: var(--ink); }
+  button.chip { cursor: pointer; }
+  button.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* Sites */
+  .filter { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.5rem; }
+  .filter .label { margin-right: 0.5rem; }
+  .site { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.25rem, 3vw, 3rem); padding: clamp(2rem, 4vw, 3.5rem) 0; border-top: 1px solid var(--rule); align-items: start; }
+  .site[hidden] { display: none; }
+  .site:nth-of-type(even) .view { order: 2; }
+  @media (max-width: 980px) { .site { grid-template-columns: minmax(0, 1fr); } .site:nth-of-type(even) .view { order: 0; } }
+  .view { position: sticky; top: 4.25rem; }
+  @media (max-width: 980px) { .view { position: static; } }
+  .frame { display: block; background: var(--raise); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 10; }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .frame.mobile { display: grid; place-items: center; padding: 1rem; }
+  .frame.mobile img { width: auto; height: 100%; object-fit: contain; border-radius: 14px; border: 1px solid var(--rule); }
+  .tabs { display: flex; gap: 0.35rem; margin-top: 0.6rem; align-items: center; flex-wrap: wrap; }
+  .tabs .swatches { margin-left: auto; display: flex; gap: 0; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .tabs .swatches span { width: 1.25rem; height: 1.25rem; display: block; }
+  .site .num { font: 500 0.8rem/1 var(--mono); color: var(--accent); }
+  .site h3 { margin: 0.5rem 0 0.3rem; font-weight: 700; font-size: clamp(1.7rem, 3.3vw, 3rem); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }
+  .site h3 a { text-decoration: none; }
+  .site h3 a::after { content: " ↗"; font-weight: 400; color: var(--soft); font-size: 0.6em; vertical-align: 0.35em; }
+  .site .where { margin: 0 0 1.4rem; color: var(--soft); font-size: 0.9rem; overflow-wrap: anywhere; }
+  .notes { display: grid; gap: 1.1rem; margin: 0 0 1.5rem; }
+  .notes div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; border-top: 1px solid var(--rule); padding-top: 0.75rem; }
+  .notes dt { padding-top: 0.2rem; }
+  .notes dd { margin: 0; text-wrap: pretty; }
+  .notes .steal dd { font-weight: 600; }
+  @container (max-width: 420px) { .notes div { grid-template-columns: 1fr; gap: 0.25rem; } }
+  .info { container-type: inline-size; }
+  .stack { display: grid; gap: 0.7rem; }
+  .stack .row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .stack .row .label { padding-top: 0.4rem; }
+  details { margin-top: 0.9rem; }
+  summary { cursor: pointer; font: 500 0.72rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+  summary:hover { color: var(--accent); }
+  details .stack { margin-top: 0.8rem; }
+  .facts { margin: 0.8rem 0 0; font: 400 0.75rem/1.6 var(--mono); color: var(--soft); }
+  .none { color: var(--soft); padding: 2rem 0; }
+
+  /* Tech */
+  .tech { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .tech article { padding: clamp(1rem, 2.5vw, 1.5rem); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
+  .tech .top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
+  .tech .kind { color: var(--accent); }
+  .tech h3 { margin: 0; font-weight: 700; font-size: 1.55rem; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+  .tech h3 a { text-decoration: none; }
+  .tech p { margin: 0; text-wrap: pretty; }
+  .tech .why { color: var(--soft); }
+  .tech .why b { color: var(--ink); font-weight: 600; }
+  .status { font: 500 0.72rem/1.3 var(--mono); padding: 0.3rem 0.55rem; border-radius: 4px; border: 1px solid currentColor; align-self: flex-start; }
+  .status.ready { color: var(--good); }
+  .status.partial { color: var(--warn); }
+  .status.early { color: var(--soft); }
+  pre { margin: 0; padding: 0.9rem 1rem; background: var(--raise); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; font: 400 0.8rem/1.55 var(--mono); tab-size: 2; }
+  .tech .foot { margin-top: auto; padding-top: 0.4rem; display: grid; gap: 0.6rem; }
+  .tech .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.88rem; }
+
+  footer { padding: 2.5rem var(--gutter) 4rem; color: var(--soft); font-size: 0.85rem; display: grid; gap: 0.6rem; max-width: 90ch; }
+  footer p { margin: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media print {
+    .bar, .progress, .filter, .tabs button { display: none; }
+    .view { position: static; }
+    .site, .tech article, .trends > li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="bar">
+  <a class="mark" href="#top">Web Trends</a>
+  <nav aria-label="Sections" id="nav"></nav>
+  <button class="theme" id="theme" type="button">Theme</button>
+</header>
+<main id="main">
+  <div id="top"></div>
+  <div id="app"></div>
+</main>
+<footer id="footer"></footer>
+<script id="data" type="application/json">{"headline":"The grid lines are showing","summary":"This run's best sites draw their own structure. Column rules, dashed boxes, figure frames and selection handles sit in plain view, and the logo is often the largest thing on the layout grid. On the platform side, scroll-driven animations reached Baseline in late October, and corner-shape is the CSS property people are writing about this month.","topic":"","date":"2026-12-08","dateLong":"December 8, 2026","trends":[{"name":"Layout lines left in view","what":"The rules that usually stay in the design file are drawn on the page. Santal hangs its nav on 1px column lines with tick marks. Paper frames sections with a selection box and corner handles. Making Software boxes every figure in a dotted frame, and the Ballet de Marseille puts each block of text in a dashed outline.","try":"Add 1px borders to your grid tracks or section wrappers before reaching for a background or a card shadow. Subgrid keeps the lines aligned through nested content.","sites":["s-santalarch-com","s-paper-design","s-makingsoftware-com","s-ballet-de-marseille-com"]},{"name":"The wordmark is the layout","what":"The logo is not placed on the page. It is the page. Santal crops its name across the full width. DADA cuts its four letters into squares that step down the screen and then become the section grid. Ossa builds a staircase out of its four letters and prints the same shape on the bottle. The Ballet de Marseille sets its menu at 178px, so the nav does the job of a logo.","try":"Break the logo into units that match your grid, one letter per cell, and let those cells set the size of everything else on the first screen.","sites":["s-santalarch-com","s-dada-montreal-ca","s-ossa-wine","s-ballet-de-marseille-com"]},{"name":"The product runs in the hero","what":"Three tool sites skip the illustration and show the working thing. The anime.js editor page is mostly the editor, with a playhead moving. Button Sounds opens on a button you can press and a list of sounds to pick. Paper shows its app window with an agent's log scrolling over it.","try":"Put a small live instance of your product above the fold with real data in it. If it cannot run there, a looping capture inside a window frame is the next best thing.","sites":["s-animejs-com-editor","s-buttons-joshwcomeau-com","s-paper-design"]},{"name":"Print and hardware as the model","what":"Several sites borrow a physical object's rules instead of web conventions. Making Software is a technical manual with numbered figures. Button Sounds is a control panel with beveled plates and a CRT dial. Paper is a folded sheet. Northeast Tomato uses can labels, a postage stamp and a route map.","try":"Choose one physical reference and take its small details: figure numbers, fold lines, panel bevels, stamp edges. Details carry the idea better than a texture does.","sites":["s-makingsoftware-com","s-buttons-joshwcomeau-com","s-paper-design","s-northeasttomato-com"]}],"sites":[{"id":"s-santalarch-com","url":"https://santalarch.com/","name":"Santal","by":"","why":"The name SANTAL runs edge to edge across the top, cropped by the top of the window. The nav sits under it as six labels on tick marks along a 1px rule, and thin vertical and diagonal lines cross an otherwise empty first screen. Further down the page flips to black and fills with tilted words on a wireframe of cubes.","steal":"Draw your column lines as 1px rules and hang the nav on them with small tick marks. The layout grid becomes the only decoration the first screen needs.","built":"A Nuxt site. Two WebGL canvases with Three.js likely draw the tilted word field, and Lenis with GSAP ScrollTrigger drives 46 screens of scroll. The detector found no large text in the hero, so the wordmark is probably an SVG or canvas. The ruled grid is CSS grid with subgrid, which is the part to copy.","tags":["portfolio","minimal","oversized type","visible grid","3d"],"highlights":["GSAP ScrollTrigger","Three.js","subgrid"],"sources":["Awwwards Sites of the Day","Curated Design"],"shots":{"hero":"shots/santalarch-com-hero.jpg","scroll":"shots/santalarch-com-scroll.jpg","deep":"shots/santalarch-com-deep.jpg","mobile":"shots/santalarch-com-mobile.jpg"},"stack":{"frameworks":["Nuxt","Vue"],"builders":[],"libraries":["GSAP","GSAP ScrollTrigger","Lenis","Swiper","Three.js"],"css":[":has()","@property","subgrid","color-mix()","dynamic viewport units","scroll snap","mix-blend-mode","masks","clip-path","3D transforms","sticky positioning","CSS grid"],"platform":["View Transitions API","OffscreenCanvas","Web Workers","WebAssembly","Speculation Rules (injected)","heavy inline SVG"],"hosting":[],"generator":""},"fonts":["Helvetica"],"palette":["#f0f0f0","#0f0f0f"],"signals":{"screens":46.3,"horizontalScroll":false,"stickyElements":23,"fixedElements":5,"gridContainers":48,"flexContainers":210,"blendedElements":21,"largestHeroTypePx":33,"heroTypeShareOfWidth":2.3,"webglCanvases":2,"otherCanvases":2,"videos":0,"iframes":0,"images":32,"domNodes":1911,"nativeScroll":true,"requests":257,"cssKb":442,"jsKb":2141}},{"id":"s-dada-montreal-ca","url":"https://www.dada-montreal.ca/","name":"DADA Montréal","by":"","why":"Four 225px squares step diagonally down the first screen. Each holds one letter of DADA in a slab serif, alternating blue and red, over a gray photo of a concrete ramp. Both Ds are turned on their side. One scroll later the squares have grown into a checkerboard of blue, red and charcoal that frames the content panel.","steal":"Cut the logo into equal squares and place them on the page grid as a diagonal. Then reuse that square as the unit for every section background.","built":"Built in Framer, so React with Motion, plus Lenis for smooth scroll. The squares are plain positioned blocks. Framer's runtime ships ScrollTimeline calls, which likely drive the change from diagonal to checkerboard. The zigzag edge on the Billets button looks like a mask or clip-path.","tags":["event","color blocks","visible grid","scroll-driven"],"highlights":["Framer","Lenis","ScrollTimeline / ViewTimeline in JS"],"sources":["Awwwards Nominees","Framer Gallery"],"shots":{"hero":"shots/dada-montreal-ca-hero.jpg","scroll":"shots/dada-montreal-ca-scroll.jpg","deep":"shots/dada-montreal-ca-deep.jpg","mobile":"shots/dada-montreal-ca-mobile.jpg"},"stack":{"frameworks":["React"],"builders":["Framer"],"libraries":["Lenis","Lottie","Motion (Framer Motion)"],"css":["anchor positioning","subgrid","display-p3 color","variable fonts","dynamic viewport units","backdrop-filter","mix-blend-mode","masks","clip-path","corner-shape","sticky positioning","CSS grid"],"platform":["View Transitions API","Web Animations API","ScrollTimeline / ViewTimeline in JS"],"hosting":[],"generator":"Framer 5aea8a3"},"fonts":["Nimbus Roman No9 T OT Regular","Nimbus Sans L Regular","Inter"],"palette":["#2b2b2b","#0082df","#ffffff","#000000"],"signals":{"screens":15.9,"horizontalScroll":false,"stickyElements":6,"fixedElements":3,"gridContainers":17,"flexContainers":687,"blendedElements":2,"largestHeroTypePx":59,"heroTypeShareOfWidth":4.1,"webglCanvases":0,"otherCanvases":0,"videos":0,"iframes":1,"images":97,"domNodes":2092,"nativeScroll":true,"requests":32,"cssKb":0,"jsKb":3253}},{"id":"s-animejs-com-editor","url":"https://animejs.com/editor","name":"Anime.js Editor","by":"","why":"The landing page is the product. Under one headline sits a full editor: a list of timelines on the left, a blue blueprint stage with 3D engine parts in the middle, property fields on the right, and a keyframe track along the bottom with a red playhead partway through.","steal":"Skip the hero illustration. Put a running instance of the tool in the first screen and frame it in a browser window so it reads as real.","built":"No framework detected. The page runs on anime.js itself, with Three.js for the 3D parts on the stage. The detector counted 29 video elements, so the feature demos further down are likely recordings. The panels sit on CSS grid with container queries.","tags":["product","tool","dark","3d"],"highlights":["anime.js","Three.js","container queries"],"sources":["Best Website Gallery","SaaS Landing Page"],"shots":{"hero":"shots/animejs-com-editor-hero.jpg","scroll":"shots/animejs-com-editor-scroll.jpg","deep":"shots/animejs-com-editor-deep.jpg","mobile":"shots/animejs-com-editor-mobile.jpg"},"stack":{"frameworks":[],"builders":[],"libraries":["Three.js","anime.js"],"css":["anchor positioning","container queries","container query units",":has()","@property","oklch / oklab color","color-mix()","display-p3 color","text-wrap balance / pretty","variable fonts","dynamic viewport units","scroll snap","backdrop-filter","masks","clip-path","trig and math functions","popover / top layer styles","3D transforms","sticky positioning","CSS grid"],"platform":["Web Animations API","Web Audio","Navigation API","OffscreenCanvas","Web Workers","WebAssembly","Pointer lock / device orientation","heavy inline SVG","custom elements (docs-search, learn-more-button)"],"hosting":["Cloudflare"],"generator":""},"fonts":["Mono","DIN"],"palette":["#22211f","#151514","#1a1a19","#abb2bf","#ffe22a","#98c379"],"signals":{"screens":9.5,"horizontalScroll":false,"stickyElements":1,"fixedElements":1,"gridContainers":6,"flexContainers":129,"blendedElements":0,"largestHeroTypePx":56,"heroTypeShareOfWidth":3.9,"webglCanvases":0,"otherCanvases":0,"videos":29,"iframes":2,"images":72,"domNodes":2730,"nativeScroll":true,"requests":126,"cssKb":107,"jsKb":4339}},{"id":"s-makingsoftware-com","url":"https://www.makingsoftware.com/","name":"Making Software","by":"Written and illustrated by Dan Hollick","why":"It reads like a printed technical manual. The title is blue pixel type, the body is a justified serif with a drop cap, and every figure is a blue line drawing with its FIG number set sideways on the frame. An exploded floppy disk with labeled parts fills two thirds of the first screen. The whole page uses off-white and one blue.","steal":"Pick one ink color and draw every diagram in it. Label each figure with a small rotated mono caption. The page gets a system with no UI chrome at all.","built":"Next.js with Tailwind. The figures are inline SVG, so they stay sharp and can be animated with Motion. The text runs in columns on CSS grid, with native scroll and no canvas. The fonts are a serif named Arizona and Departure Mono.","tags":["editorial","minimal","illustration","two-color"],"highlights":["Next.js","heavy inline SVG","CSS grid"],"sources":["Httpster"],"shots":{"hero":"shots/makingsoftware-com-hero.jpg","scroll":"shots/makingsoftware-com-scroll.jpg","deep":"shots/makingsoftware-com-deep.jpg","mobile":"shots/makingsoftware-com-mobile.jpg"},"stack":{"frameworks":["Next.js","React"],"builders":[],"libraries":["Motion (Framer Motion)","Tailwind CSS","Tone.js / Howler"],"css":["view transitions","container queries","container query units",":has()","cascade layers","@starting-style","@property","subgrid","oklch / oklab color","color-mix()","relative color syntax","display-p3 color","text-wrap balance / pretty","variable fonts","dynamic viewport units","scroll snap","backdrop-filter","mix-blend-mode","masks","clip-path","interpolate-size / calc-size()","field-sizing","popover / top layer styles","3D transforms","sticky positioning","CSS grid"],"platform":["Web Animations API","Navigation API","Web Workers","heavy inline SVG"],"hosting":["Vercel"],"generator":""},"fonts":["arizona","departureMono"],"palette":["#fbfbfb","#000000"],"signals":{"screens":7.9,"horizontalScroll":false,"stickyElements":0,"fixedElements":0,"gridContainers":51,"flexContainers":2,"blendedElements":0,"largestHeroTypePx":60,"heroTypeShareOfWidth":4.2,"webglCanvases":0,"otherCanvases":0,"videos":0,"iframes":0,"images":0,"domNodes":1391,"nativeScroll":true,"requests":63,"cssKb":106,"jsKb":994}},{"id":"s-ossa-wine","url":"https://ossa.wine/","name":"Ossa Wines","by":"","why":"The wordmark is a staircase. OSSA is set as a grid of letters four rows deep, with one more letter lit in each row and the rest dimmed, over a black-and-white photo of the twin peaks the wine is named for. One screen down the same staircase is printed on the bottle label.","steal":"Build the logo from a letter grid where opacity does the work. It then scales from a full-screen hero down to a product label without a second version.","built":"WordPress with Barba.js for page transitions, and very little modern CSS. The letter grid is likely positioned spans or an SVG with per-letter opacity. The text columns on the second screen sit at staggered heights, likely held with sticky positioning.","tags":["e-commerce","dark","minimal","photography"],"highlights":["WordPress","Barba.js","sticky positioning"],"sources":["Httpster"],"shots":{"hero":"shots/ossa-wine-hero.jpg","scroll":"shots/ossa-wine-scroll.jpg","deep":"shots/ossa-wine-deep.jpg","mobile":"shots/ossa-wine-mobile.jpg"},"stack":{"frameworks":[],"builders":["WordPress"],"libraries":["Barba.js"],"css":["backdrop-filter","mix-blend-mode","sticky positioning","CSS grid"],"platform":["Web Animations API","Speculation Rules"],"hosting":[],"generator":""},"fonts":["untitled"],"palette":["#000000","#939598","#ffffff","#ac131d"],"signals":{"screens":9.2,"horizontalScroll":false,"stickyElements":7,"fixedElements":8,"gridContainers":0,"flexContainers":43,"blendedElements":0,"largestHeroTypePx":14,"heroTypeShareOfWidth":1,"webglCanvases":0,"otherCanvases":0,"videos":0,"iframes":0,"images":23,"domNodes":488,"nativeScroll":true,"requests":49,"cssKb":183,"jsKb":1338}},{"id":"s-ballet-de-marseille-com","url":"https://www.ballet-de-marseille.com/","name":"Ballet national de Marseille","by":"","why":"The navigation is five words at 178px, stacked in the left half of the screen with line spacing so tight the letters nearly touch: News, Activités, Artistes, Agenda, Search. The right half is a column of dashed-outline boxes, each with a headline at the same size and body text in small mono. Black on white, with no image in the first screen.","steal":"Make the nav the hero. Set the menu at display size in a fixed column and let the content scroll beside it.","built":"Next.js with Tailwind. The left column holds still while the right scrolls, which is one sticky element in plain CSS. Two fonts do everything: a tight grotesque for display and a mono for body. The boxes are dashed borders with a small radius. The phone capture failed, so the mobile layout is not checked here.","tags":["culture","brutalist","oversized type","two-color"],"highlights":["Next.js","Tailwind CSS","sticky positioning"],"sources":["Hover States"],"shots":{"hero":"shots/ballet-de-marseille-com-hero.jpg","scroll":"shots/ballet-de-marseille-com-scroll.jpg","deep":"shots/ballet-de-marseille-com-deep.jpg"},"stack":{"frameworks":["Next.js","React"],"builders":[],"libraries":["Motion (Framer Motion)","Tailwind CSS"],"css":["variable fonts","scroll snap","popover / top layer styles","3D transforms","sticky positioning","CSS grid"],"platform":["Web Animations API"],"hosting":["Vercel"],"generator":""},"fonts":["__display_4e5b54","__mono_a7c9c7"],"palette":["#ffffff","#000000"],"signals":{"screens":6.9,"horizontalScroll":false,"stickyElements":1,"fixedElements":1,"gridContainers":2,"flexContainers":7,"blendedElements":0,"largestHeroTypePx":178,"heroTypeShareOfWidth":12.4,"webglCanvases":0,"otherCanvases":0,"videos":0,"iframes":0,"images":2,"domNodes":362,"nativeScroll":true,"requests":69,"cssKb":24,"jsKb":1062}},{"id":"s-graduates-hfbk-net-25","url":"https://www.graduates.hfbk.net/25/","name":"HFBK Graduates 2025","by":"","why":"The screen is split down the middle into two full-height photos of graduate work, and the page does not scroll. Small pill buttons sit in the corners: an index and the title top left, Editorial top right, Imprint bottom right. Arrows at the left and right edges step through the work. On a phone the two halves stay side by side as tall slivers.","steal":"For an image archive, drop the page and build a two-up viewer. Keep all navigation in the corners as pills so nothing covers the work.","built":"No framework or library detected, and about 500 KB of script. The page is one screen tall with scrolling taken over, so the arrows likely swap images with the Web Animations API. The pills get their frosted look from backdrop-filter.","tags":["culture","editorial","split screen","photography"],"highlights":["backdrop-filter","Web Animations API"],"sources":["Hover States"],"shots":{"hero":"shots/graduates-hfbk-net-25-hero.jpg","scroll":"shots/graduates-hfbk-net-25-scroll.jpg","deep":"shots/graduates-hfbk-net-25-deep.jpg","mobile":"shots/graduates-hfbk-net-25-mobile.jpg"},"stack":{"frameworks":[],"builders":[],"libraries":[],"css":["text-wrap balance / pretty","dynamic viewport units","backdrop-filter","mix-blend-mode","CSS grid"],"platform":["Web Animations API","web app manifest"],"hosting":[],"generator":""},"fonts":["timezone"],"palette":["#eeeeee","#000000","#ffffff"],"signals":{"screens":1,"horizontalScroll":false,"stickyElements":0,"fixedElements":16,"gridContainers":2,"flexContainers":16,"blendedElements":0,"largestHeroTypePx":17,"heroTypeShareOfWidth":1.2,"webglCanvases":0,"otherCanvases":0,"videos":0,"iframes":0,"images":10,"domNodes":203,"nativeScroll":false,"requests":27,"cssKb":25,"jsKb":517}},{"id":"s-buttons-joshwcomeau-com","url":"https://buttons.joshwcomeau.com/","name":"Button Sounds","by":"Josh W. Comeau","why":"The page looks like a control panel from an old sci-fi set. Panels have cut corners and double borders, the text is mono on a scanline background, and a CRT slider in the top right turns the effect up or down. A red Press me button sits in a hazard-striped frame between a list of sounds and two sets of numbered sample pads.","steal":"Cut the corners. A bevel plus a second inset border turns a plain box into a panel, and it falls back to a rounded box where the property is missing.","built":"React. The beveled panels use the CSS corner-shape property, which the author explains in a companion article. The button's spring likely comes from linear() easing. The detector flagged Tone.js or Howler for audio, but that may be the site's own package.","tags":["product","tool","dark","retro"],"highlights":["corner-shape","linear() easing"],"sources":["Best Website Gallery"],"shots":{"hero":"shots/buttons-joshwcomeau-com-hero.jpg","scroll":"shots/buttons-joshwcomeau-com-scroll.jpg","deep":"shots/buttons-joshwcomeau-com-deep.jpg","mobile":"shots/buttons-joshwcomeau-com-mobile.jpg"},"stack":{"frameworks":["React"],"builders":[],"libraries":["Tone.js / Howler"],"css":[":has()","text-wrap balance / pretty","corner-shape","interpolate-size / calc-size()","linear() easing"],"platform":["View Transitions API","Web Animations API","heavy inline SVG"],"hosting":["Vercel"],"generator":""},"fonts":["Space Mono","seven-segment","dseg","wotfard"],"palette":["#0d0f12","#20262d","#b9c4d0","#000000","#ffffff","#364049"],"signals":{"screens":9.1,"horizontalScroll":false,"stickyElements":2,"fixedElements":8,"gridContainers":47,"flexContainers":192,"blendedElements":5,"largestHeroTypePx":64,"heroTypeShareOfWidth":4.4,"webglCanvases":0,"otherCanvases":1,"videos":0,"iframes":0,"images":5,"domNodes":2075,"nativeScroll":true,"requests":34,"cssKb":11,"jsKb":617}},{"id":"s-northeasttomato-com","url":"https://www.northeasttomato.com/","name":"Northeast Tomato","by":"","why":"A cannery site with the energy of a soda brand. The headline is heavy olive type with one word in tomato red. A wet tomato leans in from the left edge and a tilted can from the right, and a red band of oversized product names runs along the bottom. The next screen draws a dashed route across a US map from a red California.","steal":"Let two product cutouts break the left and right edges of the hero and keep the center for type. It frames the headline without a background image.","built":"Webflow with GSAP. SplitText staggers the headline in word by word, and ScrollTrigger likely draws the dashed map route as you scroll. Lenis smooths the scroll. The band of product names is a marquee, which is why the detector reports sideways scroll.","tags":["product","food","oversized type","scroll-driven"],"highlights":["Webflow","GSAP SplitText","GSAP ScrollTrigger"],"sources":["One Page Love"],"shots":{"hero":"shots/northeasttomato-com-hero.jpg","scroll":"shots/northeasttomato-com-scroll.jpg","deep":"shots/northeasttomato-com-deep.jpg","mobile":"shots/northeasttomato-com-mobile.jpg"},"stack":{"frameworks":[],"builders":["Webflow"],"libraries":["GSAP","GSAP ScrollTrigger","GSAP SplitText","Lenis"],"css":["anchor positioning","container query units","oklch / oklab color","text-wrap balance / pretty","fluid type with clamp()","variable fonts","dynamic viewport units","backdrop-filter","mix-blend-mode","linear() easing","popover / top layer styles","3D transforms","CSS grid"],"platform":["Web Animations API","AVIF images"],"hosting":["Cloudflare"],"generator":"Webflow"},"fonts":["Abc ginto plus variable Trial","Yrt school no 9"],"palette":["#faf6f1","#f0e5d7","#f8583a","#4c5520"],"signals":{"screens":8.3,"horizontalScroll":true,"stickyElements":0,"fixedElements":4,"gridContainers":1,"flexContainers":135,"blendedElements":1,"largestHeroTypePx":110,"heroTypeShareOfWidth":7.6,"webglCanvases":0,"otherCanvases":0,"videos":0,"iframes":0,"images":28,"domNodes":748,"nativeScroll":true,"requests":50,"cssKb":99,"jsKb":1223}},{"id":"s-paper-design","url":"https://paper.design/","name":"Paper","by":"","why":"The background is a sheet of textured paper with a folded corner and dashed fold lines at the top right. Sections are framed by 1px rules with small square handles at the corners, like a selected frame in a design tool. The hero sets one black line of headline over two gray ones, above the app window with an agent's terminal log floating on it.","steal":"Frame sections the way your product frames objects. Here a selection box with corner handles replaces the usual card.","built":"Next.js and Tailwind with Motion. The paper texture and fold are likely drawn on canvas: the detector found one WebGL canvas and 11 others. The rules and handles are plain borders and positioned squares. corner-shape and scroll timelines are in the shipped code, but the captures do not show where they are used.","tags":["product","tool","minimal","visible grid"],"highlights":["Next.js","Tailwind CSS","Motion (Framer Motion)"],"sources":["Best Website Gallery"],"shots":{"hero":"shots/paper-design-hero.jpg","scroll":"shots/paper-design-scroll.jpg","deep":"shots/paper-design-deep.jpg","mobile":"shots/paper-design-mobile.jpg"},"stack":{"frameworks":["Next.js","React"],"builders":[],"libraries":["Motion (Framer Motion)","Tailwind CSS"],"css":["container queries","container query units",":has()","CSS nesting","cascade layers","@property","subgrid","oklch / oklab color","color-mix()","relative color syntax","text-wrap balance / pretty","variable fonts","dynamic viewport units","scroll snap","backdrop-filter","mix-blend-mode","masks","clip-path","corner-shape","trig and math functions","popover / top layer styles","sticky positioning","CSS grid"],"platform":["View Transitions API","Web Animations API","ScrollTimeline / ViewTimeline in JS","Navigation API","heavy inline SVG"],"hosting":["Vercel"],"generator":""},"fonts":["Inter","paperMono","Matter"],"palette":["#f2f2f2","#f9f9f9","#000000","#797979","#c1c1c0","#f6f6f6"],"signals":{"screens":10.3,"horizontalScroll":false,"stickyElements":0,"fixedElements":7,"gridContainers":5,"flexContainers":558,"blendedElements":8,"largestHeroTypePx":48,"heroTypeShareOfWidth":3.3,"webglCanvases":1,"otherCanvases":11,"videos":0,"iframes":0,"images":102,"domNodes":2093,"nativeScroll":true,"requests":105,"cssKb":191,"jsKb":1429}}],"tech":[{"name":"Scroll-driven animations","kind":"css","status":"Baseline newly available since October 27, 2026. Chrome and Edge 115, Safari 26, Firefox 159.","readiness":"ready","what":"Tie a CSS animation to scroll position instead of time. animation-timeline takes scroll() for a scroller's progress or view() for an element's trip through the viewport. No JavaScript and no scroll listener.","why":"Firefox 159 shipped it on October 27, which made it Baseline. It replaces most of what scroll libraries are loaded for: progress bars, reveals, parallax and pinned headers. A CSS-Tricks piece from November 30 shows timeline-scope driving several carousels from one scroller.","try":"Find one scroll listener in your code that only sets a transform or opacity and replace it with animation-timeline.","code":".progress {\n  transform-origin: left;\n  animation: grow linear both;\n  animation-timeline: scroll(root);\n}\n@keyframes grow {\n  from { scale: 0 1; }\n  to { scale: 1 1; }\n}","url":"https://web-platform-dx.github.io/web-features-explorer/features/scroll-driven-animations","date":"2026-10-27","links":[{"label":"CSS-Tricks: timeline-scope","url":"https://css-tricks.com/css-timeline-scope-multiple-carousels/"}],"seenOn":["s-dada-montreal-ca","s-paper-design"]},{"name":"corner-shape","kind":"css","status":"Chrome and Edge 139+. Not in a stable Firefox or Safari.","readiness":"partial","what":"Changes what border-radius draws. Instead of a round corner you can ask for a bevel, a notch, a scoop or a squircle. The shape is the real border box, so outlines and shadows follow it.","why":"Josh Comeau's December 1 article on beveled corners was picked up by Frontend Focus and Lobsters in the same week, and his Button Sounds site uses the technique. Browsers without support fall back to the plain radius, so it is safe to ship as an enhancement.","try":"Add corner-shape: bevel to a card that already has a border-radius and check the fallback in Safari.","code":".panel {\n  border-radius: 32px;\n  corner-shape: bevel;\n}","url":"https://www.joshwcomeau.com/css/bevel-corners/","date":"2026-12-01","links":[{"label":"Support table","url":"https://web-platform-dx.github.io/web-features-explorer/features/corner-shape"}],"seenOn":["s-buttons-joshwcomeau-com","s-paper-design","s-dada-montreal-ca"]},{"name":"CSS random()","kind":"css","status":"MDN lists it as Baseline newly available since November 2026, with some parts at varying support.","readiness":"ready","what":"A CSS function that returns a random value between a minimum and a maximum, with an optional step. An optional key controls sharing: calls with the same key get the same value, and element-scoped gives each element its own.","why":"CSS-Tricks and Frontend Masters both ran random() tutorials in the past two weeks, one on generated shapes and one on confetti. It replaces the script that writes random custom properties onto each element at load.","try":"Give a grid of cards a slight random rotation each, with no JavaScript.","code":".card {\n  rotate: random(--tilt element-scoped, -3deg, 3deg);\n  animation-delay: random(0s, 2s, 0.1s);\n}","url":"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random","date":"2026-12-07","links":[{"label":"CSS-Tricks: random() shapes","url":"https://css-tricks.com/random-css-shapes/"},{"label":"Frontend Masters: confetti","url":"https://blog.master.dev/confetti-shapes-random-a-fun-combination/"}],"seenOn":[]},{"name":"Media element pseudo-classes","kind":"css","status":"Baseline newly available since November 19, 2026. Chrome and Edge 158, Firefox 150, Safari 15.4.","readiness":"ready","what":"Style audio and video by state from CSS: :playing, :paused, :seeking, :buffering, :stalled, :muted and :volume-locked.","why":"Chrome 158 shipped them on November 17 and Edge two days later, which closed the gap. Custom players no longer need play and pause listeners that only toggle a class.","try":"In a custom video player, delete the class toggles and drive the play icon and the spinner from the video's state with :has().","code":".player:has(video:paused) .play-icon {\n  opacity: 1;\n}\n.player:has(video:buffering) .spinner {\n  display: block;\n}","url":"https://web-platform-dx.github.io/web-features-explorer/features/media-pseudos","date":"2026-11-19","links":[],"seenOn":[]},{"name":"Overscroll areas (native swipe menus)","kind":"html","status":"Chrome Canary behind the Experimental Web Platform Features flag. An Open UI explainer and a first spec draft. Names may change.","readiness":"early","what":"Two HTML attributes, overscrollcontainer and overscrollarea, make a panel that the user swipes in from an edge, with buttons wired up through command and commandfor. New CSS such as overscroll-container-type and :overscroll-open controls how it moves and looks.","why":"Brecht De Ruyte published the first hands-on look on November 30 and Frontend Masters picked it up. Swipe-in menus are one of the last common mobile patterns that still need a gesture library.","try":"Turn on the flag in Canary and rebuild your mobile nav drawer with the two attributes. Do not ship it.","code":"\u003cbody overscrollcontainer>\n  \u003caside id=\"menu\" overscrollarea>\n    \u003cbutton command=\"hide-overscroll\" commandfor=\"menu\">Close\u003c/button>\n  \u003c/aside>\n  \u003cbutton command=\"toggle-overscroll\" commandfor=\"menu\">Menu\u003c/button>\n  \u003cmain>...\u003c/main>\n\u003c/body>","url":"https://utilitybend.com/blog/a-first-look-at-native-swipe-menus-with-overscroll-area-in-html","date":"2026-11-30","links":[{"label":"Frontend Masters note","url":"https://blog.master.dev/a-first-look-at-native-swipe-menus-with-overscroll-area-in-html/"}],"seenOn":[]},{"name":"Solid 2.0","kind":"framework","status":"Stable since November 17, 2026. Latest release is 2.0.5, from December 6.","readiness":"ready","what":"A major release of the Solid UI framework. Async is part of the reactive graph: a computation can return a Promise or an async iterator and everything downstream handles it. Development builds report reactive mistakes with a code, a source location and a fix.","why":"It is the first major version in five years and it removes API as well as adding it. createResource, batch, startTransition, on, produce, createComputed and createMutable are gone, so upgrading an app means following the migration guide.","try":"Start a scratch project with the command below and read the 1.x migration guide before touching a real app.","code":"npm create solid@latest","url":"https://github.com/solidjs/solid/releases/tag/solid-js@2.0.0","date":"2026-11-17","links":[{"label":"Announcement","url":"https://www.solidjs.com/blog/solid-2-0-the-long-hold/"},{"label":"Migration guide","url":"https://docs.solidjs.com/migration/from-solid-1"}],"seenOn":[]}],"stats":{"sitesConsidered":210,"techConsidered":281,"sourcesRead":38,"sourcesFailed":["CSS Design Awards WOTD"],"sitesSeenBefore":10}}</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById("data").textContent);
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === false || v == null) continue;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== false) n.append(k);
+    return n;
+  };
+  const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
+  const ext = (u, text, cls) => el("a", { href: safeUrl(u), target: "_blank", rel: "noopener noreferrer", class: cls, text });
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const app = document.getElementById("app");
+  const siteById = new Map(data.sites.map((s) => [s.id, s]));
+  const siteChip = (id) => { const s = siteById.get(id); return s ? el("li", {}, el("a", { class: "chip", href: "#" + s.id, text: s.name })) : null; };
+
+  // Theme
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme");
+  const order = ["auto", "light", "dark"];
+  const applyTheme = (t) => {
+    if (t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
+    themeBtn.textContent = t;
+    themeBtn.setAttribute("aria-label", "Color theme: " + t + ". Activate to change.");
+  };
+  let theme = "auto";
+  try { theme = localStorage.getItem("web-trends-2026-12-08:theme") || "auto"; } catch {}
+  applyTheme(theme);
+  themeBtn.addEventListener("click", () => {
+    theme = order[(order.indexOf(theme) + 1) % order.length];
+    applyTheme(theme);
+    try { localStorage.setItem("web-trends-2026-12-08:theme", theme); } catch {}
+  });
+
+  // Nav
+  const nav = document.getElementById("nav");
+  const navItem = (href, text, n) => el("a", { href }, text, n != null ? el("sup", { text: String(n) }) : null);
+  if (data.trends.length) nav.append(navItem("#trends", "Trends", data.trends.length));
+  nav.append(navItem("#sites", "Sites", data.sites.length));
+  if (data.tech.length) nav.append(navItem("#tech", "Tech", data.tech.length));
+
+  // Opening
+  app.append(
+    el("div", { class: "open" },
+      el("div", { class: "meta" },
+        el("span", { class: "label", text: data.dateLong }),
+        data.topic ? el("span", { class: "label", text: "Focus: " + data.topic }) : null,
+        el("span", { class: "label", text: `${data.stats.sitesConsidered} sites and ${data.stats.techConsidered} tech items considered` }),
+      ),
+      el("h1", { text: data.headline }),
+      el("p", { class: "lede", text: data.summary }),
+      el("dl", { class: "counts" },
+        el("div", {}, el("dd", { text: String(data.trends.length) }), el("dt", { class: "label", text: "Trends" })),
+        el("div", {}, el("dd", { text: String(data.sites.length) }), el("dt", { class: "label", text: "Sites" })),
+        el("div", {}, el("dd", { text: String(data.tech.length) }), el("dt", { class: "label", text: "Tech" })),
+      ),
+    ),
+  );
+
+  // Trends
+  if (data.trends.length) {
+    app.append(
+      el("section", { id: "trends", "aria-labelledby": "trends-h" },
+        el("div", { class: "head" }, el("h2", { id: "trends-h", text: "What is showing up" }), el("p", { text: "Patterns across this run's picks, with the sites that show each one." })),
+        el("ol", { class: "trends" }, data.trends.map((t) =>
+          el("li", {},
+            el("h3", { text: t.name }),
+            el("div", { class: "body" },
+              el("p", { text: t.what }),
+              t.try ? el("p", { class: "try" }, el("b", { text: "Try it: " }), t.try) : null,
+              el("ul", { class: "chips", "aria-label": "Sites showing this" }, (t.sites || []).map(siteChip)),
+            ),
+          ),
+        )),
+      ),
+    );
+  }
+
+  // Sites
+  const SHOTS = [["hero", "First screen"], ["scroll", "Scrolled"], ["deep", "Further down"], ["mobile", "Phone"]];
+  const stackRow = (label, items, hi = []) => items && items.length
+    ? el("div", { class: "row" }, el("span", { class: "label", text: label }), el("ul", { class: "chips" }, items.map((i) => el("li", {}, el("span", { class: "chip" + (hi.includes(i) ? " hi" : ""), text: i })))))
+    : null;
+
+  const siteCard = (s, i) => {
+    const img = el("img", { src: s.shots.hero, alt: `Screenshot of ${s.name}, first screen`, loading: i < 2 ? "eager" : "lazy", decoding: "async", width: 1440, height: 900 });
+    const frame = el("a", { class: "frame", href: safeUrl(s.url), target: "_blank", rel: "noopener noreferrer", "aria-label": `Open ${s.name} in a new tab` }, img);
+    const buttons = SHOTS.filter(([k]) => s.shots[k]).map(([k, label], j) =>
+      el("button", { class: "chip", type: "button", "aria-pressed": j === 0 ? "true" : "false", text: label, onclick: (e) => {
+        img.src = s.shots[k];
+        img.alt = `Screenshot of ${s.name}, ${label.toLowerCase()}`;
+        frame.classList.toggle("mobile", k === "mobile");
+        for (const b of e.currentTarget.parentElement.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+      } }));
+    const st = s.stack || {};
+    const madeWith = [...(st.builders || []), ...(st.frameworks || []), ...(st.hosting || [])];
+    const hi = s.highlights || [];
+    const sig = s.signals || {};
+    const facts = [
+      sig.screens ? `${sig.screens} screens tall` : null,
+      sig.horizontalScroll ? "scrolls sideways" : null,
+      sig.nativeScroll === false ? "takes over scrolling" : null,
+      sig.webglCanvases ? `${sig.webglCanvases} WebGL canvas${sig.webglCanvases > 1 ? "es" : ""}` : null,
+      sig.videos ? `${sig.videos} video${sig.videos > 1 ? "s" : ""}` : null,
+      sig.largestHeroTypePx ? `largest type on the first screen ${sig.largestHeroTypePx}px` : null,
+      sig.jsKb ? `${sig.jsKb} KB of JavaScript, ${sig.cssKb} KB of CSS (uncompressed)` : null,
+    ].filter(Boolean);
+
+    return el("article", { class: "site", id: s.id, "data-tags": (s.tags || []).join("|") },
+      el("div", { class: "view" },
+        frame,
+        el("div", { class: "tabs", role: "group", "aria-label": `Screenshots of ${s.name}` },
+          buttons.length > 1 ? buttons : null,
+          s.palette && s.palette.length ? el("span", { class: "swatches", role: "img", "aria-label": "Main colors: " + s.palette.join(", ") }, s.palette.map((c) => el("span", { style: `background:${/^#[0-9a-f]{6}$/i.test(c) ? c : "transparent"}`, title: c }))) : null,
+        ),
+      ),
+      el("div", { class: "info" },
+        el("span", { class: "num", text: String(i + 1).padStart(2, "0") + " / " + String(data.sites.length).padStart(2, "0") }),
+        el("h3", {}, ext(s.url, s.name)),
+        el("p", { class: "where" }, host(s.url), s.by ? " · " + s.by : "", s.sources && s.sources.length ? " · via " + s.sources.join(", ") : ""),
+        el("dl", { class: "notes" },
+          el("div", {}, el("dt", { class: "label", text: "Why it stands out" }), el("dd", { text: s.why })),
+          el("div", { class: "steal" }, el("dt", { class: "label", text: "Worth stealing" }), el("dd", { text: s.steal })),
+          el("div", {}, el("dt", { class: "label", text: "How it is built" }), el("dd", { text: s.built })),
+        ),
+        el("div", { class: "stack" },
+          stackRow("Key tech", hi, hi),
+          stackRow("Tags", s.tags),
+          s.fonts && s.fonts.length ? stackRow("Type", s.fonts) : null,
+        ),
+        el("details", {},
+          el("summary", { text: "Everything detected" }),
+          el("div", { class: "stack" },
+            stackRow("Made with", madeWith, hi),
+            stackRow("Libraries", st.libraries, hi),
+            stackRow("CSS", st.css, hi),
+            stackRow("Platform", st.platform, hi),
+          ),
+          facts.length ? el("p", { class: "facts", text: facts.join(" · ") }) : null,
+        ),
+      ),
+    );
+  };
+
+  const tagCounts = new Map();
+  for (const s of data.sites) for (const t of s.tags || []) tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+  const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const list = el("div", { id: "site-list" }, data.sites.map(siteCard));
+  const none = el("p", { class: "none", hidden: true, text: "No site has that tag." });
+  const status = el("p", { class: "sr", role: "status", "aria-live": "polite" });
+  let current = "";
+  const setFilter = (tag) => {
+    current = current === tag ? "" : tag;
+    const run = () => {
+      let shown = 0;
+      for (const card of list.children) {
+        const on = !current || card.dataset.tags.split("|").includes(current);
+        card.hidden = !on;
+        if (on) shown++;
+      }
+      none.hidden = shown > 0;
+      for (const b of filter.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.tag === current));
+      status.textContent = current ? `${shown} sites tagged ${current}` : `All ${shown} sites`;
+    };
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !calm) document.startViewTransition(run); else run();
+  };
+  const filter = el("div", { class: "filter", role: "group", "aria-label": "Filter sites by tag" },
+    el("span", { class: "label", text: "Filter" }),
+    el("button", { class: "chip", type: "button", "data-tag": "", "aria-pressed": "true", text: "All", onclick: () => { if (current) setFilter(current); } }),
+    tags.map(([t, n]) => el("button", { class: "chip", type: "button", "data-tag": t, "aria-pressed": "false", text: `${t} ${n}`, onclick: () => setFilter(t) })),
+  );
+  app.append(
+    el("section", { id: "sites", "aria-labelledby": "sites-h" },
+      el("div", { class: "head" }, el("h2", { id: "sites-h", text: "Sites" }), el("p", { text: "Each one opens in a new tab. Screenshots were taken at 1440 by 900 and at phone width." })),
+      tags.length > 1 ? filter : null, status, list, none,
+    ),
+  );
+
+  // Tech
+  if (data.tech.length) {
+    const statusClass = { ready: "ready", partial: "partial", early: "early" };
+    app.append(
+      el("section", { id: "tech", "aria-labelledby": "tech-h" },
+        el("div", { class: "head" }, el("h2", { id: "tech-h", text: "New and trending tech" }), el("p", { text: "Platform features, libraries and tools worth knowing about right now, with where each one stands." })),
+        el("div", { class: "tech" }, data.tech.map((t) =>
+          el("article", {},
+            el("div", { class: "top" }, el("span", { class: "label kind", text: t.kind }), t.date ? el("span", { class: "label", text: t.date }) : null),
+            el("h3", {}, ext(t.url, t.name)),
+            el("span", { class: "status " + (statusClass[t.readiness] || "early"), text: t.status }),
+            el("p", { text: t.what }),
+            el("p", { class: "why" }, el("b", { text: "Why now: " }), t.why),
+            t.code ? el("pre", { tabindex: "0", "aria-label": `Example for ${t.name}` }, el("code", { text: t.code })) : null,
+            el("div", { class: "foot" },
+              t.try ? el("p", { class: "why" }, el("b", { text: "First step: " }), t.try) : null,
+              t.seenOn && t.seenOn.length ? el("div", {}, el("span", { class: "label", text: "Seen on " }), el("ul", { class: "chips", style: "margin-top:0.4rem" }, t.seenOn.map(siteChip))) : null,
+              el("div", { class: "links" }, ext(t.url, host(t.url)), (t.links || []).map((l) => ext(l.url, l.label))),
+            ),
+          ),
+        )),
+      ),
+    );
+  }
+
+  // Footer
+  const st = data.stats;
+  document.getElementById("footer").append(
+    el("p", { text: `Built ${data.dateLong} from ${st.sourcesRead} sources: ${st.sitesConsidered} candidate sites and ${st.techConsidered} tech items, narrowed to ${data.sites.length} sites and ${data.tech.length} tech picks.${st.sitesSeenBefore ? ` ${st.sitesSeenBefore} sites from earlier galleries were left out.` : ""}` }),
+    el("p", { text: "The stack under each site was read from the code the site ships to a browser. A CSS or platform feature listed there is present in that code. It may not drive what the screenshot shows." }),
+    st.sourcesFailed && st.sourcesFailed.length ? el("p", { text: "Sources that did not answer this run: " + st.sourcesFailed.join(", ") + "." }) : null,
+  );
+})();
+</script>
+</body>
+</html>
